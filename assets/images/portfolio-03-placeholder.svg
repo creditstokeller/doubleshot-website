@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t3">
+  <title id="t3">Placeholder image: Behind the Brand social series</title>
+  <rect width="800" height="600" fill="#E9D6B8"/>
+  <rect x="60" y="60" width="680" height="480" fill="none" stroke="#2B1E17" stroke-opacity="0.15" stroke-width="2"/>
+  <circle cx="400" cy="260" r="120" fill="#2B1E17" opacity="0.1"/>
+  <text x="50%" y="48%" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#2B1E17" opacity="0.55">Photo placeholder</text>
+  <text x="50%" y="56%" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#2B1E17" opacity="0.4">swap for real behind-the-scenes photo</text>
+</svg>

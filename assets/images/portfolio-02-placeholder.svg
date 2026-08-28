@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t2">
+  <title id="t2">Placeholder image: Neon Nights music video</title>
+  <rect width="800" height="600" fill="#F7EEE1"/>
+  <circle cx="180" cy="150" r="150" fill="#B0491F" opacity="0.3"/>
+  <circle cx="650" cy="470" r="160" fill="#C4622D" opacity="0.25"/>
+  <text x="50%" y="48%" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#2B1E17" opacity="0.55">Video thumbnail placeholder</text>
+  <text x="50%" y="56%" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#2B1E17" opacity="0.4">swap for real music video still</text>
+</svg>

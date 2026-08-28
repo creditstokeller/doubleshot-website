@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="t1">
+  <title id="t1">Placeholder image: Downtown Pop Up event coverage</title>
+  <rect width="800" height="600" fill="#E9D6B8"/>
+  <circle cx="620" cy="120" r="140" fill="#C4622D" opacity="0.35"/>
+  <circle cx="140" cy="500" r="180" fill="#2B1E17" opacity="0.12"/>
+  <text x="50%" y="48%" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#2B1E17" opacity="0.55">Photo placeholder</text>
+  <text x="50%" y="56%" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#2B1E17" opacity="0.4">swap for real event photo</text>
+</svg>
