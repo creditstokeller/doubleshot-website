@@ -1166,3 +1166,15 @@ body.lightbox-open { overflow: hidden; }
 .social-links a:focus-visible { outline: 2px solid var(--color-terracotta); outline-offset: 0; }
 .social-links svg { width: 23px; height: 23px; }
 
+/* ---- Editor's reel: plays inline at the top of Video Production ---- */
+.editor-reel .eyebrow { text-align: center; }
+.reel-embed {
+  max-width: 960px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-espresso);
+}
+.reel-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+
