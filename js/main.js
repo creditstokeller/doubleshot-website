@@ -1,4 +1,4 @@
-// Double Shot Media — main.js
+// Doubleshot Media — main.js
 // Sticky nav, mobile menu, video-card play, client carousel, scroll reveal, video lightbox.
 
 document.addEventListener('DOMContentLoaded', function () {
