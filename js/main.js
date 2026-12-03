@@ -1,5 +1,5 @@
 // Double Shot Media — main.js
-// Sticky nav scroll state, mobile menu toggle, video-card play, client carousel, scroll reveal.
+// Sticky nav, mobile menu, video-card play, client carousel, scroll reveal, video lightbox.
 
 document.addEventListener('DOMContentLoaded', function () {
   initNavScroll();
@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initClientCarousel();
   initScrollReveal();
   initLightbox();
-  initFacebookEmbeds();
+  initCredits();
 });
 
 function initNavScroll() {
@@ -126,7 +126,7 @@ function initLightbox() {
   // an onError event swaps the broken iframe for a direct "Watch on
   // YouTube" link instead of leaving a dead black box in the lightbox.
   window.addEventListener('message', function (event) {
-    if (event.origin !== 'https://www.youtube.com' || !activeYoutubeId) return;
+    if (event.origin !== 'https://www.youtube-nocookie.com' || !activeYoutubeId) return;
     var data;
     try { data = JSON.parse(event.data); } catch (e) { return; }
     if (data.event === 'onError') showFallback();
@@ -172,7 +172,7 @@ function initLightbox() {
       // &origin=null is a known trigger for YouTube's "Error 153: Video
       // player configuration error" — so only pass origin when it's a real
       // http(s) one; the embed still works fine without it.
-      var embedSrc = 'https://www.youtube.com/embed/' + youtubeId +
+      var embedSrc = 'https://www.youtube-nocookie.com/embed/' + youtubeId +
         '?autoplay=' + (isMobile ? '0' : '1') + '&rel=0&enablejsapi=1';
       if (/^https?:$/.test(window.location.protocol)) {
         embedSrc += '&origin=' + window.location.origin;
@@ -181,7 +181,7 @@ function initLightbox() {
       // Kick off the postMessage handshake so the player starts reporting
       // its state (including onError) back to the listener above.
       iframe.onload = function () {
-        iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ytplayer' }), 'https://www.youtube.com');
+        iframe.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'ytplayer' }), 'https://www.youtube-nocookie.com');
       };
     } else if (videoSrc) {
       activeYoutubeId = null;
@@ -213,7 +213,7 @@ function initLightbox() {
     if (lastFocused) lastFocused.focus();
   }
 
-  var triggerCards = document.querySelectorAll('.project-card[data-youtube], .project-card[data-video]');
+  var triggerCards = document.querySelectorAll('[data-youtube], [data-video]');
   triggerCards.forEach(function (card) {
     card.setAttribute('tabindex', '0');
     card.setAttribute('role', 'button');
@@ -235,43 +235,6 @@ function initLightbox() {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && lightbox.classList.contains('is-open')) closeLightbox();
   });
-}
-
-// The Facebook Page Plugin (.fb-page) is heavy on its own — each one opens
-// a full mini page of posts and photos in an iframe — so rendering both of
-// ours the instant the SDK loads was competing with everything else for
-// bandwidth on first paint. Instead we wait for each card to actually
-// scroll near the viewport before asking the SDK to parse it.
-function initFacebookEmbeds() {
-  var containers = document.querySelectorAll('.fb-page');
-  if (!containers.length) return;
-
-  function parse(container) {
-    if (window.FB) {
-      FB.XFBML.parse(container.parentElement);
-    } else {
-      document.addEventListener('fb-sdk-ready', function onReady() {
-        document.removeEventListener('fb-sdk-ready', onReady);
-        FB.XFBML.parse(container.parentElement);
-      });
-    }
-  }
-
-  if (!('IntersectionObserver' in window)) {
-    containers.forEach(parse);
-    return;
-  }
-
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        parse(entry.target);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '300px' });
-
-  containers.forEach(function (el) { observer.observe(el); });
 }
 
 // Scroll reveal: [data-reveal] elements fade/slide in the first time they
@@ -296,4 +259,68 @@ function initScrollReveal() {
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
   items.forEach(function (el) { observer.observe(el); });
+}
+
+// Credit lists on the Video Production page. The credits live in
+// js/credits-data.js; this builds a table for each [data-credits] mount.
+// "post" has three columns, "onSet" adds Director and groups rows under
+// small labels. Rows keep the order they have in the data file.
+function initCredits() {
+  var data = window.SITE_CREDITS;
+  if (!data) return;
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  document.querySelectorAll('[data-credits]').forEach(function (mount) {
+    var key = mount.getAttribute('data-credits');
+    var rows = data[key];
+    if (!rows || !rows.length) return;
+
+    var withDirector = key === 'onSet';
+    var cols = withDirector ? 4 : 3;
+    var table = el('table', 'credits credits--' + cols);
+
+    var caption = el('caption', 'visually-hidden', withDirector ? 'On set credits' : 'More post credits');
+    table.appendChild(caption);
+
+    var headRow = el('tr');
+    ['Title', 'Year', 'Role'].concat(withDirector ? ['Director'] : []).forEach(function (label) {
+      var th = el('th', null, label);
+      th.scope = 'col';
+      headRow.appendChild(th);
+    });
+    table.appendChild(el('thead')).appendChild(headRow);
+
+    var body = el('tbody');
+    var lastGroup = null;
+    rows.forEach(function (row) {
+      if (withDirector && row.group && row.group !== lastGroup) {
+        var groupRow = el('tr', 'credits-group');
+        var th = el('th', null, row.group);
+        th.colSpan = cols;
+        th.scope = 'colgroup';
+        groupRow.appendChild(th);
+        body.appendChild(groupRow);
+        lastGroup = row.group;
+      }
+
+      var tr = el('tr', 'credit-row');
+      var title = el('td', 'c-title');
+      title.appendChild(el('em', null, row.title));
+      if (row.note) title.appendChild(document.createTextNode(' ' + row.note));
+      if (row.tag) title.appendChild(el('span', 'credit-tag', row.tag));
+      tr.appendChild(title);
+      tr.appendChild(el('td', 'c-year', row.year));
+      tr.appendChild(el('td', 'c-role', row.role));
+      if (withDirector) tr.appendChild(el('td', 'c-director', row.director || ''));
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    mount.appendChild(table);
+  });
 }
