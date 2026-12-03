@@ -1178,3 +1178,6 @@ body.lightbox-open { overflow: hidden; }
 }
 .reel-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
 
+/* A vertical poster inside a 16:9 card: show the whole poster, uncropped and unstretched */
+.project-card .card-media--poster { object-fit: contain; background: var(--color-espresso); }
+
