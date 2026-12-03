@@ -1181,3 +1181,5 @@ body.lightbox-open { overflow: hidden; }
 /* A vertical poster inside a 16:9 card: show the whole poster, uncropped and unstretched */
 .project-card .card-media--poster { object-fit: contain; background: var(--color-espresso); }
 
+.resume-actions { margin-top: 24px; }
+
