@@ -1,0 +1,10 @@
+{
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/creative", "destination": "/creative.html" }
+  ],
+  "redirects": [
+    { "source": "/personal-work.html", "destination": "/creative", "permanent": true },
+    { "source": "/personal-work", "destination": "/creative", "permanent": true }
+  ]
+}
