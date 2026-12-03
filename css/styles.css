@@ -872,17 +872,6 @@ main {
 .tool-row:first-child { border-top: 1px solid rgba(43, 30, 23, 0.15); }
 .tool-row dt { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-terracotta); }
 .tool-row dd { margin: 0; }
-.resume-embed {
-  display: block;
-  width: 100%;
-  height: 80vh;
-  min-height: 520px;
-  margin-top: 32px;
-  border: 2px solid var(--color-tan);
-  border-radius: 12px;
-  background: var(--color-white);
-}
-.resume-fallback { padding: 32px; }
 @media (min-width: 768px) {
   .about-grid { grid-template-columns: 300px 1fr; gap: 56px; }
   .tool-row { grid-template-columns: 160px 1fr; gap: 24px; }
