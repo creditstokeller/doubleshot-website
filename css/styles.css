@@ -1142,3 +1142,27 @@ body.lightbox-open { overflow: hidden; }
 .case-top--media-wide .project-card { aspect-ratio: 16 / 9; max-width: none; width: 100%; }
 @media (min-width: 900px) { .case-top--media-wide { grid-template-columns: 1fr 380px; } }
 
+/* ---- Social icon links: a reusable row. Add <ul class="social-links"> with one <li><a> per profile ---- */
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0 0 -9px; /* lines the first icon up with the text above despite the 40px tap target */
+  padding: 0;
+  list-style: none;
+}
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  color: var(--color-espresso);
+  transition: color 0.2s ease;
+}
+.social-links a:hover,
+.social-links a:focus-visible { color: var(--color-terracotta); }
+.social-links a:focus-visible { outline: 2px solid var(--color-terracotta); outline-offset: 0; }
+.social-links svg { width: 23px; height: 23px; }
+
